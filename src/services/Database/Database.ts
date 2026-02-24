@@ -18,11 +18,6 @@ export type TarifSelectArray = TarifWhereProps[];
 export type TarifSelectAll = ["*"];
 
 export default class Database {
-    private static dbPort = process.env.POSTGRES_PORT;
-    private static dbName = process.env.POSTGRES_DB;
-    private static dbUsername = process.env.POSTGRES_USER;
-    private static dbPassword = process.env.POSTGRES_PASSWORD;
-
     /**
      * Вставляет данные в БД
      *
