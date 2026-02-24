@@ -11,7 +11,7 @@
 
         "build": "tsc --allowJs",
         "start": "node dist/app.js",
-        "knex": "node dist/utils/knex.js",
+        "knex": "npx knex --knexfile ./knexfile.cjs",
         
         "tsc:check": "tsc --allowJs --noEmit",
         "prettier": "prettier --config .prettierrc.json src/**/*.js --check",
