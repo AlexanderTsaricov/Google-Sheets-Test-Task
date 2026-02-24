@@ -50,6 +50,21 @@ export default class Database {
     }
 
     /**
+     * Проверяет существование строки в таблице по опредленной колонке
+     * 
+     * @param tableName - имя таблицы
+     * @param columnName  - имя колонки
+     * @param columnValue - значение колонки
+     * @returns true/false
+     */
+    static async isHaveByColumn(tableName: string, columnName: string, columnValue: any) {
+        const exists = await knex(tableName)
+            .where({ [columnName]: columnValue })
+            .first();
+        return !!exists;
+    }
+
+    /**
      * Обновляет данные в БД
      *
      * @param tableName - Имя таблицы

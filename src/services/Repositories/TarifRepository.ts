@@ -43,6 +43,28 @@ export default class TarifReposirory {
     }
 
     /**
+     * Проверяет существование тарифа в таблице
+     * 
+     * @param tarif - экземпляр класса/модели Tarif
+     * @returns true/false
+     */
+    public static async isHave(tarif: Tarif) {
+        if (tarif.id) {
+            return await Database.isHave("tariffs", tarif.id);
+        } else {
+            throw new Error("id искомого тарифа не должно быть null или undefined");
+        }
+    }
+
+    public static async isHaveBywarehouseName(tarif: Tarif) {
+        if (tarif.warehouseName) {
+            return await Database.isHaveByColumn("tariffs", "warehouseName", tarif.warehouseName);
+        } else {
+            throw new Error("warehouseName искомого тарифа не должно быть null или undefined");
+        }
+    }
+
+    /**
      * Обновляет данные тарифа
      *
      * @param tarif - Экземпляр класса(модели) Tarif с измененными данными

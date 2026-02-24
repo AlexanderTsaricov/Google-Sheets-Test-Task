@@ -9,5 +9,6 @@ console.log(await api.getCorobsTariffs());
 
 /**
  * Запуск:
+ * npx tsc
  * npx ts-node -r tsconfig-paths/register --project tsconfig.paths.json ./tests/apiTest.ts
  */

@@ -16,8 +16,8 @@ export type TarifConstructProps = {
 };
 
 export default class Tarif {
-    id: number | null = null;
-    warehouseName: string = "";
+    id?: number | null;
+    warehouseName: string | null = null;
     geoName: string | null = null;
     boxStorageLiter: number | null = null;
     boxStorageCoefExpr: number | null = null;
@@ -30,9 +30,34 @@ export default class Tarif {
     boxDeliveryBase: number | null = null;
 
     constructor(props: TarifConstructProps) {
-        Object.keys(props).forEach((key) => {
-            (this as any)[key] = props[key as keyof TarifConstructProps];
-        });
+        if (props.id) {
+            this.id = props.id;
+        }
+        this.warehouseName = Tarif.parseString(props.warehouseName);
+        this.geoName = Tarif.parseString(props.geoName);
+
+        this.boxStorageLiter = Tarif.parseNumber(props.boxStorageLiter);
+        this.boxStorageCoefExpr = Tarif.parseNumber(props.boxStorageCoefExpr);
+        this.boxStorageBase = Tarif.parseNumber(props.boxStorageBase);
+        this.boxDeliveryMarketplaceLiter = Tarif.parseNumber(props.boxDeliveryMarketplaceLiter);
+        this.boxDeliveryMarketplaceCoefExpr = Tarif.parseNumber(props.boxDeliveryMarketplaceCoefExpr);
+        this.boxDeliveryMarketplaceBase = Tarif.parseNumber(props.boxDeliveryMarketplaceBase);
+        this.boxDeliveryLiter = Tarif.parseNumber(props.boxDeliveryLiter);
+        this.boxDeliveryCoefExpr = Tarif.parseNumber(props.boxDeliveryCoefExpr);
+        this.boxDeliveryBase = Tarif.parseNumber(props.boxDeliveryBase);
+    }
+
+    private static parseNumber(value: string | number | null | undefined): number | null {
+        if (value === undefined || value === null || value === "-") return null;
+        const n = Number(String(value).replace(",", "."));
+        return isNaN(n) ? null : n;
+    }
+
+    private static parseString(value: string | null | undefined): string | null {
+        if (value === undefined || value === null) return null;
+        const str = String(value).trim();
+        if (str === "" || str === "-") return null;
+        return value;
     }
 
     static async get(id: number): Promise<Tarif> {
