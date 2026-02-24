@@ -1,3 +1,5 @@
+import Database from "#services/Database/Database.js";
+
 export type TarifConstructProps = {
     warehouseName: string;
     geoName: string | null;
@@ -29,5 +31,22 @@ export default class Tarif {
         Object.keys(props).forEach((key) => {
             (this as any)[key] = props[key as keyof TarifConstructProps];
         });
+    }
+
+    static async get (id: number): Promise<Tarif> {
+        const dbRes = await Database.getTariffs(["*"], {id: id});
+        const tarif = new Tarif(dbRes[0] as TarifConstructProps);
+        return tarif;
+    }
+
+    static async getAll(): Promise<Tarif[]> {
+        const dbRes = await Database.getTariffs(["*"], null);
+        const tariffs: Tarif[] = [];
+
+        dbRes.forEach((res) => {
+            tariffs.push(new Tarif(res as TarifConstructProps));
+        });
+
+        return tariffs;
     }
 }
