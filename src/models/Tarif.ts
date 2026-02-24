@@ -13,7 +13,7 @@ export type TarifConstructProps = {
     boxDeliveryLiter: number | null;
     boxDeliveryCoefExpr: number | null;
     boxDeliveryBase: number | null;
-}
+};
 
 export default class Tarif {
     id: number | null = null;
@@ -35,8 +35,8 @@ export default class Tarif {
         });
     }
 
-    static async get (id: number): Promise<Tarif> {
-        const dbRes = await Database.getTariffs(["*"], {id: id});
+    static async get(id: number): Promise<Tarif> {
+        const dbRes = await Database.getTariffs(["*"], { id: id });
         const tarif = new Tarif(dbRes[0] as TarifConstructProps);
         return tarif;
     }
@@ -50,5 +50,21 @@ export default class Tarif {
         });
 
         return tariffs;
+    }
+
+    public async update(updateData: TarifConstructProps) {
+        if (!this.id) {
+            throw new Error("Невозможно обновить тариф без id");
+        }
+
+        const newTarif = new Tarif(updateData);
+        newTarif.id = this.id;
+
+        await Database.updateTarif(newTarif);
+
+        Object.keys(updateData).forEach((key) => {
+            const k = key as keyof TarifConstructProps;
+            (this as any)[k] = updateData[k];
+        });
     }
 }
