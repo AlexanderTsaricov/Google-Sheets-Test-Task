@@ -29,7 +29,6 @@ export default class TarifScheduler {
                             if (tarif.warehouseName) {
                                 const oldTarif = (await TarifReposirory.getTariffs(["*"], {warehouseName: tarif.warehouseName}))[0];
                                 tarif.id = oldTarif.id;
-                                Logger.logConsole(tarif, true);
                                 await TarifReposirory.updateTarif(tarif);
                             } else {
                                 Logger.logToFile(`API вернул неожиданный формат данных:\n`);
