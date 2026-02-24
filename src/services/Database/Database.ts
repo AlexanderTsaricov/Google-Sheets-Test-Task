@@ -122,6 +122,10 @@ export default class Database {
                 });
 
                 await Database.update("tariffs", tarif.id, updateCulumns);
+
+                await Database.close();
+            } else {
+                throw new DBException(`Тарифа с id: ${tarif.id} не существует`, 404);
             }
         } else {
             throw new DBException("У переданного тарифа id=null");
