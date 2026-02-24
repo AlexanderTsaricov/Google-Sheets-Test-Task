@@ -32,7 +32,7 @@ export default class Api {
             console.log("response to api is true");
             return {
                 "result": true,
-                "response": JSON.stringify(json)
+                "response": json
             };
         } catch (e) {
             console.error("response to api is false", e);
