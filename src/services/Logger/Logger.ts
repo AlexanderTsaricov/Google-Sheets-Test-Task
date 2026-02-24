@@ -1,5 +1,9 @@
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export default class Logger {
     static logConsole(data: any, isObject: boolean = false, name: string = `${new Date().getHours()}:${new Date().getMinutes()}:${new Date().getSeconds()}`) {
