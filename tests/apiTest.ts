@@ -1,6 +1,5 @@
 import 'dotenv/config';
-// @ts-ignore: NodeNext требует .js, но ts-node резолвит .ts
-import Api from '../src/api/Api.ts';
+import Api from '#api/Api.js';
 import Logger from '#services/Logger/Logger.js';
 
 const apiKey = process.env.API_KEY;
@@ -11,7 +10,5 @@ console.log(result);
 Logger.logToFile(result, true);
 
 /**
- * Запуск:
- * npx tsc
- * npx ts-node -r tsconfig-paths/register --project tsconfig.paths.json ./tests/apiTest.ts
+ * Запуск: npx ts-node ./tests/apiTest.ts
  */

@@ -14,7 +14,5 @@ import Logger from "#services/Logger/Logger.js";
 })();
 
 /**
- * Запуск:
- * npx tsc
- * npx ts-node -r tsconfig-paths/register --project tsconfig.paths.json ./tests/testTarifScheduler.ts
+ * Запуск: npx tsx ./tests/testTarifScheduler.ts
  */
