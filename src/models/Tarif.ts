@@ -1,4 +1,4 @@
-import Database from "#services/Database/Database.js";
+import TarifReposirory from "#services/Repositories/TarifRepository.js";
 
 export type TarifConstructProps = {
     id?: number;
@@ -36,13 +36,13 @@ export default class Tarif {
     }
 
     static async get(id: number): Promise<Tarif> {
-        const dbRes = await Database.getTariffs(["*"], { id: id });
+        const dbRes = await TarifReposirory.getTariffs(["*"], { id: id });
         const tarif = new Tarif(dbRes[0] as TarifConstructProps);
         return tarif;
     }
 
     static async getAll(): Promise<Tarif[]> {
-        const dbRes = await Database.getTariffs(["*"], null);
+        const dbRes = await TarifReposirory.getTariffs(["*"], null);
         const tariffs: Tarif[] = [];
 
         dbRes.forEach((res) => {
@@ -60,7 +60,7 @@ export default class Tarif {
         const newTarif = new Tarif(updateData);
         newTarif.id = this.id;
 
-        await Database.updateTarif(newTarif);
+        await TarifReposirory.updateTarif(newTarif);
 
         Object.keys(updateData).forEach((key) => {
             const k = key as keyof TarifConstructProps;
