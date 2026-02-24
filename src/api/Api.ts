@@ -1,3 +1,5 @@
+import Logger from "#services/Logger/Logger.js";
+
 export type Methods = {
     [group: string]: {
         [method: string]: string;
@@ -30,12 +32,14 @@ export default class Api {
 
             const json = await response.json();
             console.log("response to api is true");
+            Logger.logToFile("response to api is true");
             return {
                 "result": true,
                 "response": json
             };
         } catch (e) {
             console.error("response to api is false", e);
+            Logger.logToFile(`response to api is false \n ${e}`);
             return {
                 "result": false,
                 "message": e
@@ -47,6 +51,7 @@ export default class Api {
         const formattedDate = date.toISOString().slice(0, 10);
         const url = `${this.baseUrl}/${this.methods.korobs.tariffs}?date=${formattedDate}`;
         console.log("send to url:", url);
+        Logger.logToFile(`"send to url: \n ${url}`);
         const response = await this.send(url);
         return response;
     }

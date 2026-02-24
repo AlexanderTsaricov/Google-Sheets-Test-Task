@@ -3,6 +3,7 @@ import Api from "#api/Api.js";
 import Tarif from "#models/Tarif.js";
 import "dotenv/config";
 import TarifReposirory from "#services/Repositories/TarifRepository.js";
+import Logger from "#services/Logger/Logger.js";
 
 export default class TarifScheduler {
     static start() {
@@ -30,6 +31,8 @@ export default class TarifScheduler {
                     }
                 } else {
                     console.warn("API вернул неожиданный формат данных:", items);
+                    Logger.logToFile(`API вернул неожиданный формат данных:\n`);
+                    Logger.logToFile(items, true);
                 }
             }
         }
