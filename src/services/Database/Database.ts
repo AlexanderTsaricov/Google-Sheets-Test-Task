@@ -1,5 +1,7 @@
 import "dotenv/config";
 import knex from "#postgres/knex.js";
+import Tarif from "#models/Tarif.js";
+import { DBException } from "#exeptions/DBExeption.js";
 
 export type TarifWhereProps = {
     id?: number;
@@ -48,16 +50,82 @@ export default class Database {
     }
 
     /**
+     * Проверяет существтование строки в таблице по id
+     *
+     * @param tableName - Имя таблицы
+     * @param id - Id строки
+     * @returns True, если строка существует, иначе false
+     */
+    private static async isHave(tableName: string, id: number): Promise<boolean> {
+        const exists = await knex(tableName).where({ id: id }).first();
+
+        if (exists) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * Обновляет данные в БД
+     *
+     * @param tableName - Имя таблицы
+     * @param id - Идентификатор обновлемой строки
+     * @param updateColumns - Объект с данными для обновления {column1: "newValue"}
+     */
+    private static async update(tableName: string, id: number, updateColumns: object) {
+        if (!(await Database.isHave(tableName, id))) {
+            throw new DBException(`Строка с id: ${id} отстутствует в таблице ${tableName}`, 404);
+        }
+
+        await knex(tableName).where({ id: id }).update(updateColumns);
+    }
+
+    /**
      * Получает тарифы из таблицы "tariffs"
      *
      * @param select - Массив свойств для выборки ["warehouseName"] или ["*"] для всех колонок
      * @param where (необязательно) - объект с фильтрами, например { warehouseName: "Склад 1", boxStorageLiter: 10 }
      * @returns Массив объектов тарифов, соответствующих фильтрам
      */
-    public static async getTariffs(select: TarifSelectArray | TarifSelectAll, where: TarifWhereProps | null) {
+    public static async getTariffs(select: TarifSelectArray | TarifSelectAll, where: TarifWhereProps | null): Promise<Tarif[]> {
         const result = await Database.get("tariffs", select as string[], where);
         await Database.close();
-        return result;
+        return result as Tarif[];
+    }
+
+    /**
+     * Добавляет тариф в таблицу
+     *
+     * @param tarif Экземпляр класса Tarif
+     */
+    public static async setTarif(tarif: Tarif) {
+        await Database.set("tariffs", tarif);
+    }
+
+    /**
+     * Обновляет данные тарифа
+     * 
+     * @param tarif - экземпляр класса(модели) Tarif с измененными данными 
+     */
+    public static async updateTarif(tarif: Tarif) {
+        if (tarif.id != null) {
+            if (await Database.isHave("tariffs", tarif.id)) {
+                const oldTarif: Tarif = (await Database.getTariffs(["*"], { id: tarif.id }))[0];
+                const updateCulumns: any = {};
+
+                Object.keys(tarif).forEach((key) => {
+                    const k = key as keyof typeof tarif;
+                    if (tarif[k] != oldTarif[k]) {
+                        updateCulumns[key] = tarif[k];
+                    }
+                });
+
+                await Database.update("tariffs", tarif.id, updateCulumns);
+            }
+        } else {
+            throw new DBException("У переданного тарифа id=null");
+        }
     }
 
     public static async close() {

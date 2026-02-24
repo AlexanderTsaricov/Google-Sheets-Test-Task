@@ -1,6 +1,7 @@
 import Database from "#services/Database/Database.js";
 
 export type TarifConstructProps = {
+    id?: number;
     warehouseName: string;
     geoName: string | null;
     boxStorageLiter: number | null;
@@ -15,6 +16,7 @@ export type TarifConstructProps = {
 }
 
 export default class Tarif {
+    id: number | null = null;
     warehouseName: string = "";
     geoName: string | null = null;
     boxStorageLiter: number | null = null;
