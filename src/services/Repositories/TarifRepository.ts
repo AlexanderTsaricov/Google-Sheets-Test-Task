@@ -1,6 +1,7 @@
 import { DBException } from "#exeptions/DBExeption.js";
 import Tarif from "#models/Tarif.js";
 import Database from "#services/Database/Database.js";
+import Logger from "#services/Logger/Logger.js";
 
 export type TarifWhereProps = {
     id?: number;
@@ -29,7 +30,6 @@ export default class TarifReposirory {
      */
     public static async getTariffs(select: TarifSelectArray | TarifSelectAll, where: TarifWhereProps | null): Promise<Tarif[]> {
         const result = await Database.get("tariffs", select as string[], where);
-        await Database.close();
         return result as Tarif[];
     }
 
@@ -82,9 +82,9 @@ export default class TarifReposirory {
                     }
                 });
 
-                await Database.update("tariffs", tarif.id, updateCulumns);
-
-                await Database.close();
+                if (Object.keys(updateCulumns).length > 0) {
+                    await Database.update("tariffs", tarif.id, updateCulumns);
+                }
             } else {
                 throw new DBException(`Тарифа с id: ${tarif.id} не существует`, 404);
             }

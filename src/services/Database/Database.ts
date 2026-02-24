@@ -23,13 +23,15 @@ export default class Database {
      * @returns Массив объектов
      */
     static async get(tableName: string, select: Array<string>, where: object | null = null): Promise<object[]> {
-        const whereNotNull = where ? where : {};
-        const result = await knex(tableName)
-            .select([...select])
-            .where(whereNotNull);
-
-        await Database.close();
-        return result;
+        if (where) {
+            const result = await knex(tableName)
+                .select([...select])
+                .where(where);
+            return result;
+        } else {
+            const result = await knex(tableName).select([...select]);
+            return result;
+        }
     }
 
     /**
@@ -51,11 +53,11 @@ export default class Database {
 
     /**
      * Проверяет существование строки в таблице по опредленной колонке
-     * 
-     * @param tableName - имя таблицы
-     * @param columnName  - имя колонки
-     * @param columnValue - значение колонки
-     * @returns true/false
+     *
+     * @param tableName - Имя таблицы
+     * @param columnName - Имя колонки
+     * @param columnValue - Значение колонки
+     * @returns True/false
      */
     static async isHaveByColumn(tableName: string, columnName: string, columnValue: any) {
         const exists = await knex(tableName)
