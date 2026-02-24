@@ -2,6 +2,7 @@ import "dotenv/config";
 import knex from "#postgres/knex.js";
 
 export type TarifWhereProps = {
+    id?: number;
     warehouseName?: string;
     geoName?: string;
     boxStorageLiter?: number;
@@ -42,17 +43,24 @@ export default class Database {
             .select([...select])
             .where(whereNotNull);
 
+        await Database.close();
         return result;
     }
 
     /**
      * Получает тарифы из таблицы "tariffs"
      *
-     * @param select - Массив свойств для выборки или ["*"] для всех колонок
+     * @param select - Массив свойств для выборки ["warehouseName"] или ["*"] для всех колонок
      * @param where (необязательно) - объект с фильтрами, например { warehouseName: "Склад 1", boxStorageLiter: 10 }
      * @returns Массив объектов тарифов, соответствующих фильтрам
      */
     public static async getTariffs(select: TarifSelectArray | TarifSelectAll, where: TarifWhereProps | null) {
-        return await Database.get("tariffs", select as string[], where);
+        const result = await Database.get("tariffs", select as string[], where);
+        await Database.close();
+        return result;
+    }
+
+    public static async close() {
+        await knex.destroy();
     }
 }
