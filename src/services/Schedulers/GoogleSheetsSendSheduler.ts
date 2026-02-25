@@ -2,6 +2,7 @@ import Tarif from "#models/Tarif.js";
 import cron from "node-cron";
 import GoogleSheetsService from "#services/GoogleSheetsService/GoogleSheetsService.js";
 import Logger from "#services/Logger/Logger.js";
+import { number } from "zod";
 
 export default class GoogleSheetsSendSheduler {
     public static start() {
@@ -16,9 +17,12 @@ export default class GoogleSheetsSendSheduler {
 
     public static async sync() {
         const tariffs = await Tarif.getAll();
+        const tariffsArr: (string | number | null)[][] = [];
 
-        tariffs.forEach(async (tarif) => {
-            await GoogleSheetsService.pushData(tarif, "stocks_coefs");
+        tariffs.forEach((tarif) => {
+            tariffsArr.push(tarif.toArray())
         });
+
+        await GoogleSheetsService.updateData(tariffsArr, "stocks_coefs");
     }
 }

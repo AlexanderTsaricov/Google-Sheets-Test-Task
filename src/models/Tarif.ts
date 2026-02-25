@@ -92,4 +92,20 @@ export default class Tarif {
             (this as any)[k] = updateData[k];
         });
     }
+
+    public toArray(): (string | number | null)[] {
+        return [
+            this.warehouseName,
+            this.geoName,
+            this.boxStorageLiter,
+            this.boxStorageCoefExpr,
+            this.boxStorageBase,
+            this.boxDeliveryMarketplaceLiter,
+            this.boxDeliveryMarketplaceCoefExpr,
+            this.boxDeliveryMarketplaceBase,
+            this.boxDeliveryLiter,
+            this.boxDeliveryCoefExpr,
+            this.boxDeliveryBase,
+        ];
+    }
 }
