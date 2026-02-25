@@ -8,7 +8,7 @@ import Logger from "#services/Logger/Logger.js";
 export default class TarifScheduler {
     static start() {
         cron.schedule("0 * * * *", () => {
-            this.sync().catch((err) => console.error("Tarif sync error:", err));
+            this.sync().catch((err) => console.error("Ошибка сихнронизации тарифов:", err));
         });
     }
 

@@ -13,5 +13,5 @@ import GoogleSheetsService from "#services/GoogleSheetsService/GoogleSheetsServi
 })();
 
 /** 
- * Запуск: npx ts-node ./tests/testGoogleSheetsService.ts
+ * Запуск: npx tsx ./tests/testGoogleSheetsService.ts
  * */

@@ -1,4 +1,3 @@
-// @ts-ignore: NodeNext требует .js, но ts-node резолвит .ts
 import Logger from '#services/Logger/Logger.js';
 import TarifReposirory from '#services/Repositories/TarifRepository.js';
 
@@ -10,5 +9,5 @@ import TarifReposirory from '#services/Repositories/TarifRepository.js';
 })();
 
 /**
- * Запуск: npx ts-node ./tests/databaseServiceTest.ts
+ * Запуск: npx tsx ./tests/databaseServiceTest.ts
  */

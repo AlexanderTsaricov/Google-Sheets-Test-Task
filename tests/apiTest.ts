@@ -10,5 +10,5 @@ console.log(result);
 Logger.logToFile(result, true);
 
 /**
- * Запуск: npx ts-node ./tests/apiTest.ts
+ * Запуск: npx tsx ./tests/apiTest.ts
  */
