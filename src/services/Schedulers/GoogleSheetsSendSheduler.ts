@@ -2,7 +2,6 @@ import Tarif from "#models/Tarif.js";
 import cron from "node-cron";
 import GoogleSheetsService from "#services/GoogleSheetsService/GoogleSheetsService.js";
 import Logger from "#services/Logger/Logger.js";
-import { number } from "zod";
 
 export default class GoogleSheetsSendSheduler {
     public static start() {
